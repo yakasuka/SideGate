@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>旁路开关 SideGate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <span class="mark"><img id="markIcon" src="icon-black.png" alt="" draggable="false"></span>
+      <span class="titles">
+        <h1>旁路开关</h1>
+        <p>SideGate</p>
+      </span>
+      <span class="badge" id="modeBadge"><span class="badge-dot" id="badgeDot"></span><span id="badgeText">未连接</span></span>
+      <span class="window-controls">
+        <button id="themeToggle" class="win-btn theme-btn" title="切换黑色/白色主题" aria-label="切换主题">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 7.4A3.4 3.4 0 0 1 4.6 3.4a3.5 3.5 0 1 0 4 4Z" fill="currentColor"/></svg>
+        </button>
+        <button id="winMin" class="win-btn" title="最小化" aria-label="最小化">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <button id="winClose" class="win-btn close" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </span>
+    </header>
+
+    <button id="toggle" class="connect-btn" type="button">
+      <span class="btn-dot"></span>
+      <span id="toggleLabel">连接代理</span>
+    </button>
+
+    <div class="status-card" id="statusCard">
+      <span class="pulse"></span>
+      <span id="status">读取中…</span>
+    </div>
+
+    <div class="toggles">
+      <label class="toggle-row">
+        <span>开机自启</span>
+        <span class="switch">
+          <input id="autostart" type="checkbox">
+          <span class="track"></span><span class="thumb"></span>
+        </span>
+      </label>
+      <label class="toggle-row">
+        <span>关机自动关闭</span>
+        <span class="switch">
+          <input id="logoffOff" type="checkbox">
+          <span class="track"></span><span class="thumb"></span>
+        </span>
+      </label>
+    </div>
+
+    <details class="settings" id="settings">
+      <summary>连接设置</summary>
+      <div class="fields">
+        <label class="field"><span>代理地址</span><input id="proxy" type="text" spellcheck="false" placeholder="192.168.50.2:7893" autocomplete="off"></label>
+        <label class="field"><span>用户</span><input id="user" type="text" spellcheck="false"></label>
+        <label class="field"><span>密码</span><input id="password" type="password" spellcheck="false"></label>
+        <div class="field-actions">
+          <button id="saveAuth" class="btn primary small" type="button">保存设置</button>
+          <button id="uninstall" class="btn danger small" type="button">卸载</button>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

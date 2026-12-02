@@ -1,0 +1,50 @@
+{
+  "name": "sidegate",
+  "version": "0.1.0",
+  "description": "旁路开关 SideGate - OpenWrt 旁路由代理托盘工具",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "WorkBuddy",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.workbuddy.openwrt.proxy",
+    "productName": "旁路开关",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "icon-black.ico",
+      "icon-white.ico",
+      "icon-black.png",
+      "icon-white.png",
+      "tray-light.ico",
+      "tray-dark.ico",
+      "tray-light.png",
+      "tray-dark.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon-black.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "旁路开关",
+      "artifactName": "旁路开关-安装程序.exe"
+    }
+  }
+}
