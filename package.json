@@ -1,7 +1,7 @@
 {
   "name": "sidegate",
   "version": "0.1.0",
-  "description": "旁路开关 SideGate - OpenWrt 旁路由代理托盘工具",
+  "description": "旁路开关 SideGate - 通用 Windows 代理开关，支持本机与局域网 HTTP 代理，内置可选认证中转",
   "main": "main.js",
   "devDependencies": {
     "electron": "^38.0.0",

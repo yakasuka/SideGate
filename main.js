@@ -272,8 +272,12 @@ function startRelay() {
           headers = headers.filter((line) => !/^connection:/i.test(line));
           headers.push('Connection: close');
         }
-        const token = Buffer.from(`${cfg.user}:${cfg.password}`, 'utf8').toString('base64');
-        const newHead = [requestLine, `Proxy-Authorization: Basic ${token}`, ...headers].join('\r\n') + '\r\n\r\n';
+        // 只有配置了账号或密码才注入认证头，适配无需认证的本地/局域网代理
+        const needAuth = !!(cfg.user || cfg.password);
+        const authHeader = needAuth
+          ? `Proxy-Authorization: Basic ${Buffer.from(`${cfg.user || ''}:${cfg.password || ''}`, 'utf8').toString('base64')}`
+          : null;
+        const newHead = [requestLine, ...(authHeader ? [authHeader] : []), ...headers].join('\r\n') + '\r\n\r\n';
         const parsed = parseProxy(cfg.proxy);
         if (!parsed) { socket.destroy(); return; }
         upstream = net.connect(parsed.port, parsed.host, () => {
